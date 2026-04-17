@@ -1,0 +1,69 @@
+1. Xây dựng một ứng dụng đơn giản bằng để thực hành các nội dung:
+Routing
+Cookie
+Session
+Xử lý đăng nhập cơ bản
+Kiểm soát truy cập theo trạng thái đăng nhập
+Không cần làm giao diện frontend, tuy nhiên hoàn chỉnh sẽ có các chức năng:
+Đăng nhập bằng
+Xem thông tin cá nhân sau khi đăng nhập
+Ghi nhận số lần truy cập trang cá nhân trong cùng một phiên
+Chọn giao diện bằng
+Đăng xuất và xóa session
+
+
+3. Yêu cầu chức năng
+3.1. Trang chủ /
+Khi truy cập route /, hệ thống phải:
+Hiển thị tiêu đề
+Hiển thị giao diện hoặc nội dung tương ứng với đang lưu trong cookie:
+light
+dark
+3.2. Chức năng chọn theme bằng cookie
+Route: /set-theme/:theme
+Yêu cầu:
+Cho phép lưu giá trị theme vào cookie
+Chỉ chấp nhận 2 giá trị hợp lệ:
+light
+dark
+Cookie có thời gian sống. Sau khi thiết lập, khi quay lại route /, nội dung hoặc giao diện phải thay đổi theo theme đã lưu 
+
+3.3. Chức năng đăng nhập bằng session
+Route: /login
+Yêu cầu:
+Hiển thị form hoặc API cho phép nhập username
+Khi submit/login thành công:
+Lưu username vào session
+Lưu thêm loginTime vào session
+
+3.4. Trang cá nhân /profile
+Route: /profile
+Yêu cầu:
+Chỉ cho phép truy cập khi
+Nếu chưa đăng nhập, phải chuyển hướng hoặc trả về thông báo yêu cầu đăng nhập
+Nếu đã đăng nhập, hiển thị các thông tin sau:
+Username
+Thời điểm đăng nhập
+Số lần đã truy cập trang /profile trong phiên hiện tại
+Quy tắc bộ đếm:
+Mỗi lần truy cập hoặc F5 route /profile, bộ đếm tăng lên
+Bộ đếm chỉ có hiệu lực trong
+
+
+3.5. Chức năng đăng xuất
+Route:  /logout
+Yêu cầu:
+Xóa session hiện tại
+Sau khi logout:
+Người dùng không còn trạng thái đăng nhập
+Nếu truy cập lại /profile thì phải bị chặn và chuyển về /login hoặc trả về thông báo chưa đăng nhập
+Không cần sử dụng cơ sở dữ liệu
+Dữ liệu đăng nhập chỉ cần mô phỏng đơn giản bằng username
+
+5. Gợi ý các route cần có
+GET /
+GET /login
+POST /login
+GET /profile
+GET /logout
+GET /set-theme/:theme
